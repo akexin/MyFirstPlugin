@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk"> <!-- 项目根节点，使用 Microsoft.NET.Sdk 构建 -->
+
+  <PropertyGroup> <!-- 属性组：定义项目的构建属性 -->
+    <TargetFramework>net9.0</TargetFramework> <!-- 目标框架为 .NET 9.0 -->
+    <ImplicitUsings>enable</ImplicitUsings> <!-- 启用隐式 using 指令 -->
+    <Nullable>enable</Nullable> <!-- 启用可空引用类型检查 -->
+    <AssemblyName>MyFirstPlugin</AssemblyName> <!-- 生成的程序集名称 -->
+    <RootNamespace>MyFirstPlugin</RootNamespace> <!-- 默认根命名空间 -->
+    <Version>1.0.0</Version> <!-- 程序集版本号 -->
+    <!-- TShock plugins are loaded into the server process, so we never copy
+         its assemblies to our own output folder. --> <!-- 说明：TShock 插件被加载进服务端进程，因此不复制其程序集到输出目录 -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies> <!-- 不将依赖程序集复制到输出文件夹 -->
+  </PropertyGroup> <!-- 属性组结束 -->
+
+  <ItemGroup> <!-- 项组：定义项目的依赖包 -->
+    <PackageReference Include="TShock" Version="6.2.1" /> <!-- 引用 TShock 包，版本 6.2.1 -->
+    <PackageReference Include="TSAPI" Version="6.2.1" /> <!-- 引用 TSAPI 包，版本 6.2.1 -->
+    <!-- 安全修复：显式覆盖易受攻击的传递依赖，将其提升到已修复版本 -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" /> <!-- 修复 CVE-2024-43485（原传递版本 8.0.4） -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" /> <!-- 修复 CVE-2025-6965（原传递版本 2.1.10） -->
+  </ItemGroup> <!-- 项组结束 -->
+
+</Project> <!-- 项目根节点结束 -->

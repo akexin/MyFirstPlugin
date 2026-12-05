@@ -1,0 +1,3 @@
+<Solution> <!-- 解决方案根节点 -->
+  <Project Path="MyFirstPlugin.csproj" /> <!-- 引用项目文件 MyFirstPlugin.csproj -->
+</Solution> <!-- 解决方案根节点结束 -->

@@ -1,0 +1,69 @@
+# MyFirstPlugin
+
+一个 TShock 插件项目，面向 **TShock 6.2.1**（Terraria 1.4.5.x），基于 **.NET 9**。
+
+## 环境要求
+
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- 一个 TShock 6.2.1 服务端（`TShock.Server.exe` / `TerrariaServer.exe`）
+
+## 构建
+
+```powershell
+dotnet build -c Release
+```
+
+生成的插件 DLL 位于：
+
+```
+bin\Release\net9.0\MyFirstPlugin.dll
+```
+
+> 📖 命令行与 VS Code 两种构建方式的详细步骤、常见问题排查，请参考 [构建教程.md](构建教程.md)。
+> 📚 C# 插件开发的完整教程，请参考 [CSharp插件开发教程.md](CSharp插件开发教程.md)。
+
+## 安装
+
+将 `MyFirstPlugin.dll` 复制到服务端的 `ServerPlugins` 文件夹，然后启动服务端。
+该插件不需要其他文件：TShock/Terraria 的程序集由服务端进程自身提供。
+
+## 配置
+
+首次运行时，插件会创建 `tshock/MyFirstPlugin/config.json`，内容如下：
+
+```json
+{
+  "WelcomeMessage": "Welcome to the server, {0}!"
+}
+```
+
+`{0}` 会被替换为玩家名称。在游戏内使用 `/reload`（需要 `tshock.cfg.reload` 权限）即可重新加载配置。
+
+## 目录结构
+
+| 文件 | 用途 |
+| --- | --- |
+| `Core.cs` | 插件入口点（`TerrariaPlugin`）；注册命令与事件 |
+| `Config.cs` | JSON 配置的加载与保存 |
+| `CommandManager.cs` | 注册/移除插件的聊天命令 |
+| `Types.cs` | 命令的基类型 `PluginCommand` |
+| `Models/PluginEvent.cs` | 事件组的基类型 `PluginEvent` |
+| `EventManager.cs` | 注册/移除事件处理器 |
+| `Commands/HelloCommand.cs` | 示例 `/hello` 命令（权限 `myfirstplugin.hello`） |
+| `Events/PlayerEvents.cs` | 示例：登录欢迎 + `/reload` 处理器 |
+
+## 添加你自己的命令
+
+1. 在 `Commands/` 目录中新增一个继承自 `PluginCommand` 的类，并重写 `Aliases`、`Permission`、`HelpText` 和 `Execute`。
+2. 在 `CommandManager.Commands` 中注册它。
+
+## 添加你自己的事件
+
+1. 新增一个继承自 `PluginEvent` 的类，在 `Enable` 中订阅事件、在 `Disable` 中取消订阅。
+2. 在 `EventManager.Events` 中注册它。
+
+## 注意事项
+
+- 不设置权限节点（`Permission = ""`）的命令任何人都可以使用；
+  若要限制访问，请设置一个权限节点并用 `group addperm default myfirstplugin.hello`（或类似命令）授予权限。
+- 请在 `Dispose` 中始终取消订阅事件，以确保重载/卸载干净可靠。
