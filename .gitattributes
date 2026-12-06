@@ -1,0 +1,23 @@
+# .gitattributes：统一换行符与文件属性，避免跨平台差异
+* text=auto eol=lf
+
+# C# 源码与配置文件
+*.cs text eol=lf
+*.csproj text eol=lf
+*.slnx text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+
+# 二进制文件（不进行文本转换）
+*.dll binary
+*.exe binary
+*.pdb binary
+*.nupkg binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# 语言统计：标记生成代码不参与统计
+obj/** linguist-generated=true

@@ -1,0 +1,13 @@
+{
+  // 工作区设置：随仓库共享，保证团队/克隆后体验一致
+  "dotnet.defaultSolution": "MyFirstPlugin.slnx", // 默认使用的解决方案文件
+  "files.encoding": "utf8", // 统一文件编码为 UTF-8
+  "files.eol": "\n", // 统一换行符为 LF（与 .gitattributes 一致）
+  "editor.formatOnSave": false, // 保存时不强制格式化，避免与现有风格冲突
+  "[csharp]": { // C# 文件专属设置
+    "editor.tabSize": 4, // 缩进为 4 个空格
+    "editor.insertSpaces": true // 使用空格缩进
+  },
+  "files.trimTrailingWhitespace": true, // 保存时自动去除行尾空白
+  "files.insertFinalNewline": true // 保存时在文件末尾插入换行
+}

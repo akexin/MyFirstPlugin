@@ -10,6 +10,13 @@
     <!-- TShock plugins are loaded into the server process, so we never copy
          its assemblies to our own output folder. --> <!-- 说明：TShock 插件被加载进服务端进程，因此不复制其程序集到输出目录 -->
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies> <!-- 不将依赖程序集复制到输出文件夹 -->
+    <!-- 代码分析：启用推荐规则集与构建时风格强制 -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel> <!-- 使用最新推荐分析规则集 -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild> <!-- 构建时强制 .editorconfig 代码风格 -->
+    <!-- NuGet 审计：自动拦截已知漏洞依赖（NU190x） -->
+    <NuGetAudit>true</NuGetAudit> <!-- 启用 NuGet 漏洞审计 -->
+    <NuGetAuditMode>all</NuGetAuditMode> <!-- 审计所有依赖（含传递依赖） -->
+    <WarningsAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsAsErrors> <!-- 把漏洞告警升级为错误，CI 直接拦截 -->
   </PropertyGroup> <!-- 属性组结束 -->
 
   <ItemGroup> <!-- 项组：定义项目的依赖包 -->

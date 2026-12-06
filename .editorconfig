@@ -1,0 +1,37 @@
+# .editorconfig：跨编辑器统一代码风格，配合 EnforceCodeStyleInBuild 在构建时强制执行
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{cs,csx}]
+indent_size = 4
+
+[*.cs]
+# 命名空间使用文件范围声明
+csharp_style_namespace_declarations = file_scoped:suggestion
+# 使用 var（当类型显而易见时）
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+# 优先使用表达式主体成员
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+# 使用大括号（即使单行）
+csharp_prefer_braces = true:suggestion
+# 私有字段命名：使用下划线前缀或 camelCase 均可（不强制）
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+
+[*.json]
+indent_size = 2
+
+[*.{yml,yaml,md}]
+indent_size = 2
+
+[*.{csproj,props,targets}]
+indent_size = 2

@@ -1,0 +1,16 @@
+# Dependabot 配置：自动跟踪依赖更新，降低安全风险
+version: 2
+updates:
+  # NuGet 包（TShock / TSAPI / 安全覆盖包等）
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # GitHub Actions 工作流
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10

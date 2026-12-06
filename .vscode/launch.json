@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0", // launch.json 架构版本，固定为 0.2.0
+  "configurations": [ // 调试配置列表
+    {
+      "name": "Attach to TShock Server", // 配置名称
+      "type": "coreclr", // 调试器类型：.NET Core
+      "request": "attach", // 附加到已运行的进程（而非启动新进程）
+      "processName": "TShock.Server" // 要附加的目标进程名（.exe 去掉扩展名）
+    }
+  ]
+}

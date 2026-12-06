@@ -1,0 +1,58 @@
+{
+  // 任务配置文件：在 VS Code 中通过「终端 → 运行任务」调用
+  "version": "2.0.0", // tasks.json 的架构版本，固定为 2.0.0
+  "tasks": [ // 任务列表
+    {
+      "label": "build", // 任务名称（默认生成任务）
+      "command": "dotnet", // 调用的可执行程序
+      "type": "process", // 任务类型：以进程方式运行
+      "args": [ // 传给 dotnet 的参数
+        "build", // 执行构建
+        "${workspaceFolder}/MyFirstPlugin.csproj", // 要构建的项目文件
+        "/property:GenerateFullPaths=true", // 生成完整路径，便于定位错误
+        "/consoleloggerparameters:NoSummary" // 日志不输出冗余摘要
+      ],
+      "group": { // 任务分组
+        "kind": "build", // 归类为"构建"任务，可用 Ctrl+Shift+B 触发
+        "isDefault": true // 设为默认构建任务
+      },
+      "problemMatcher": "$msCompile" // 使用 C# 编译错误匹配器，错误显示在"问题"面板
+    },
+    {
+      "label": "build-release", // 任务名称：Release 构建
+      "command": "dotnet", // 调用的可执行程序
+      "type": "process", // 任务类型：以进程方式运行
+      "args": [ // 传给 dotnet 的参数
+        "build", // 执行构建
+        "${workspaceFolder}/MyFirstPlugin.csproj", // 要构建的项目文件
+        "-c", // 指定构建配置
+        "Release" // 使用 Release 配置（发布用）
+      ],
+      "group": "build", // 归类为"构建"任务
+      "problemMatcher": "$msCompile" // 使用 C# 编译错误匹配器
+    },
+    {
+      "label": "clean", // 任务名称：清理
+      "command": "dotnet", // 调用的可执行程序
+      "type": "process", // 任务类型：以进程方式运行
+      "args": [ // 传给 dotnet 的参数
+        "clean", // 执行清理，删除构建产物
+        "${workspaceFolder}/MyFirstPlugin.csproj" // 要清理的项目文件
+      ],
+      "problemMatcher": "$msCompile" // 使用 C# 编译错误匹配器
+    },
+    {
+      "label": "publish", // 任务名称：发布
+      "command": "dotnet", // 调用的可执行程序
+      "type": "process", // 任务类型：以进程方式运行
+      "args": [ // 传给 dotnet 的参数
+        "publish", // 执行发布
+        "${workspaceFolder}/MyFirstPlugin.csproj", // 要发布的项目文件
+        "-c", // 指定构建配置
+        "Release" // 使用 Release 配置
+      ],
+      "group": "build", // 归类为"构建"任务
+      "problemMatcher": "$msCompile" // 使用 C# 编译错误匹配器
+    }
+  ]
+}

@@ -1,8 +1,18 @@
 # Build output
 bin/
 obj/
+artifacts/
+*.nupkg
 
 # IDE
 .vs/
-.vscode/
 *.user
+.idea/
+.vscode/*.user
+
+# 本地服务端目录（不要提交）
+tshock/
+ServerPlugins/
+
+# 其他
+*.log
