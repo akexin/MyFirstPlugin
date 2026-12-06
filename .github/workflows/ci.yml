@@ -24,7 +24,7 @@ jobs:
         run: dotnet build -c Release --no-incremental
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: MyFirstPlugin-${{ github.sha }}
           path: bin/Release/net9.0/MyFirstPlugin.dll
