@@ -109,7 +109,7 @@ MyFirstPlugin/
 ├── Config.cs                # 配置读写
 ├── CommandManager.cs        # 命令注册/移除（管理器）
 ├── EventManager.cs          # 事件注册/移除（管理器）
-├── Types.cs                 # 命令基类 PluginCommand
+├── PluginCommand.cs         # 命令基类 PluginCommand
 ├── Models/
 │   └── PluginEvent.cs       # 事件基类 PluginEvent
 ├── Commands/
@@ -222,7 +222,7 @@ public class Core : TerrariaPlugin
 
 TShock 命令的写法在本项目中被封装成基类，让新命令的开发更简单。
 
-### 4.1 基类定义（`Types.cs`）
+### 4.1 基类定义（`PluginCommand.cs`）
 
 ```csharp
 using TShockAPI;
@@ -723,7 +723,7 @@ graph LR
 1. 学习 [C# 类](https://www.runoob.com/csharp/csharp-class.html) 与 [C# 对象](https://www.runoob.com/csharp/csharp-class.html)；
 2. 学习 [继承](https://www.runoob.com/csharp/csharp-inheritance.html)、[多态](https://www.runoob.com/csharp/csharp-polymorphism.html)、[抽象类](https://www.runoob.com/csharp/csharp-abstraction.html)；
 3. 学习 [属性](https://www.runoob.com/csharp/csharp-property.html)、[方法](https://www.runoob.com/csharp/csharp-methods.html)；
-4. 对照本项目 `Types.cs` / `HelloCommand.cs` 理解「基类 + 子类」。
+4. 对照本项目 `PluginCommand.cs` / `HelloCommand.cs` 理解「基类 + 子类」。
 
 **阶段三：本项目核心（约 2~3 天）**
 
@@ -740,7 +740,7 @@ graph LR
 
 ### 相关文档
 
-- [README.md](README.md) — 项目总览
+- [README.md](../README.md) — 项目总览
 - [构建教程.md](构建教程.md) — 命令行 + VS Code 构建成 dll
 
 ---
