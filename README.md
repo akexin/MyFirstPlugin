@@ -86,12 +86,30 @@ bin\Release\net9.0\MyFirstPlugin.dll
 | --- | --- |
 | [docs/构建教程.md](docs/构建教程.md) | 命令行 + VS Code 两种构建方式、产物位置、部署与 FAQ |
 | [docs/CSharp插件开发教程.md](docs/CSharp插件开发教程.md) | TShock 插件开发完整教程（含菜鸟教程学习路线） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本更新日志 |
 
 ## 持续集成与安全
 
 - **CI**：`.github/workflows/ci.yml` 在 `windows-latest` + `dotnet 9.0.x` 上自动构建、上传产物，并在打 `v*` tag 时发布 Release。
 - **依赖更新**：`.github/dependabot.yml` 每周检查 NuGet 与 GitHub Actions 更新。
 - **漏洞拦截**：项目启用 `NuGetAudit`（含传递依赖），并把 `NU1901`–`NU1904` 升级为编译错误，CI 会在引入已知漏洞依赖时直接失败。
+
+## 代码推送（Git）
+
+仓库使用 **SSH** 方式推送（`git@github.com:akexin/MyFirstPlugin.git`）。
+若 `git push` 提示 `Permission denied (publickey)`，通常是 **22 端口被网络拦截**——
+可在 `~/.ssh/config` 中让 GitHub 改走 443 端口（GitHub 官方支持）：
+
+```
+Host github.com
+    HostName ssh.github.com
+    Port 443
+    User git
+    IdentityFile ~/.ssh/id_ed25519
+```
+
+> ⚠️ 该文件须保存为 **UTF-8 无 BOM**，否则 git 会报 `Bad configuration option`。
+> 完整步骤（生成密钥、添加公钥、切换远程）见 [docs/构建教程.md](docs/构建教程.md) 的 FAQ Q10–Q11。
 
 ## 许可证
 
